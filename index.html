@@ -1,213 +1,75 @@
-<!DOCTYPE HTML>
-<html lang="en">
-  <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+---
+layout: default
+title: Jihun Moon
+---
+<section class="about">
+  <header class="about-header">
+    <h1 class="about-name"><strong>{{ site.first_name }}</strong> {{ site.last_name }}</h1>
+    <p class="about-sub">M.S. student, Cognitive Science · Seoul National University</p>
+  </header>
 
-    <title>Jihun Moon</title>
+  <figure class="profile">
+    <img src="{{ '/images/profile.jpg' | relative_url }}" alt="Jihun Moon">
+  </figure>
 
-    <meta name="author" content="Jihun Moon">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" type="text/css" href="stylesheet.css">
-    
-  </head>
+  <div class="bio">
+    <p>
+      Hi! I'm Jihun, a master's student in the Interdisciplinary Program in Cognitive Science at
+      <a href="https://en.snu.ac.kr/">Seoul National University</a>, advised by Prof.
+      <a href="https://pi.snu.ac.kr/">Youngjae Yu</a> at the
+      <a href="https://pi.snu.ac.kr/">SNU PI Lab</a>. I received my B.S. in Mechanical Engineering from SNU in August 2026.
+    </p>
+    <p>
+      My research sits at the intersection of <strong>computational linguistics and cognitive science</strong>.
+      I study language models as dynamic language-processing systems: how linguistic and contextual
+      evidence forms <strong>implicit states</strong> such as a speaker's beliefs, intentions, and expectations,
+      and how those states shape what comes next. Drawing on psycholinguistics and neurolinguistics,
+      I test processing hypotheses through LLM behavior, internal representations, and causal interventions —
+      asking whether humans and language models converge on <strong>shared computational principles</strong>.
+    </p>
+    <p>
+      Outside the lab, I founded <a href="https://www.snu-shape.com/">SHAPE</a>, SNU's first humanoid &amp; physical AI club,
+      and co-founded <a href="https://robotic-us.com/">Roboticus</a>, a KAIST × SNU robotics community.
+    </p>
+    <p class="contact">
+      <a href="mailto:{{ site.email }}">Email</a> &nbsp;/&nbsp;
+      <a href="{{ site.cv | relative_url }}">CV</a> &nbsp;/&nbsp;
+      <a href="https://github.com/{{ site.github }}">GitHub</a>
+    </p>
+  </div>
+</section>
 
-  <body>
-    <table style="width:100%;max-width:800px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-      <tr style="padding:0px">
-        <td style="padding:0px">
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr style="padding:0px">
-              <td style="padding:2.5%;width:63%;vertical-align:middle">
-                <p class="name" style="text-align: center;">
-                  Jihun Moon
-                </p>
-                <p>
-                  I am a master's student in the Interdisciplinary Program in Cognitive Science at <a href="https://en.snu.ac.kr/">Seoul National University</a>, advised by Prof. <a href="https://pi.snu.ac.kr/">Youngjae Yu</a> at the <a href="https://pi.snu.ac.kr/">Physical &amp; Interactive Intelligence Lab (SNU PI Lab)</a>. I received my B.S. in Mechanical Engineering from Seoul National University in August 2026.
-                </p>
-                <p>
-                  My research lies at the intersection of <strong>computational linguistics and cognitive science</strong>. I view language models not as static input-output systems, but as <strong>dynamic language-processing systems</strong> that continuously update their internal states based on evidence gathered through interaction.
-                </p>
-                <p>
-                  In particular, I am interested in the idea that language conveys not only explicitly encoded meaning, but also cues about <strong>implicit states</strong> such as a speaker's <strong>beliefs, intentions, and expectations</strong>. I study how linguistic and contextual evidence is integrated and competes during processing, how such evidence forms and updates internal states, and how these states in turn shape subsequent interpretation and language generation. In the longer term, I am also interested in how <strong>nonverbal signals</strong> such as speech, prosody, and gaze contribute to these interactional processes.
-                </p>
-                <p>
-                  To investigate these questions, I draw inspiration from process-level hypotheses in <strong>psycholinguistics and neurolinguistics</strong>, and test alternative processing hypotheses by examining LLM <strong>behavior, internal representations, and causal interventions</strong>. Ultimately, my goal is to understand whether fundamentally different language-processing systems, such as humans and language models, converge on <strong>shared computational principles</strong> when solving the same linguistic problems.
-                </p>
-                <p style="text-align:center">
-                  <a href="mailto:mnjihun@snu.ac.kr">Email</a> &nbsp;/&nbsp;
-                  <a href="data/cv_2608.pdf">CV</a>
-                </p>
-              </td>
-              <td style="padding:2.5%;width:37%;max-width:37%">
-                <a href="images/profile.jpg"><img style="width:100%;max-width:100%;object-fit: cover; border-radius: 50%;" alt="temporal profile photo" src="images/profile.jpg" class="hoverZoomLink"></a>
-              </td>
-            </tr>
-          </tbody></table>
-          
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-              <tr>
-              <td style="padding:16px;width:100%;vertical-align:middle">
-                <h2>Research</h2>
-              </td>
-            </tr>
-          </tbody></table>
-          
-          <table style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+{% if site.posts.size > 0 %}
+<section>
+  <h2 class="section-title"><a href="{{ '/blog/' | relative_url }}">latest posts</a></h2>
+  <table class="list">
+    {% for post in site.posts limit: 3 %}
+    <tr>
+      <th>{{ post.date | date: "%b %d, %Y" }}</th>
+      <td><a href="{{ post.url | relative_url }}">{{ post.title }}</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+{% endif %}
 
-            <tr>
-              <td style="padding:16px;width:30%;vertical-align:middle">
-                <div class="one" style="width:100%;height:auto;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.12);">
-                  <a href="data/EGO_preprint.pdf"><img src='images/ego.png' style="width:100%;height:auto;display:block;" alt="EGO Figure 1: problem formulation"></a>
-                </div>
-              </td>
-              <td style="padding:8px;width:70%;vertical-align:middle">
-                <a href="data/EGO_preprint.pdf">
-                  <span class="papertitle">The Limits of Your World Model Mean the Limits of Your Language Model: Embodied Reasoning through a Predictive Action Boundary</span>
-                </a>
-                <br>
-                <strong>Jihun Moon</strong>*, Yumin Park*, Hogun Park*, Youngjae Yu (* equal contribution)
-                <br>
-                <em>Under review</em>, 2026
-                <br>
-                [<a href="data/EGO_preprint.pdf">Paper</a>]
-                <br>
-                <p></p>
-                <p>
-                  We introduce EGO, a framework in which a VLM selects a task-appropriate action within a predictive action boundary proposed by a V-JEPA2-based world model — aligning language reasoning with action possibilities grounded in visual experience, and improving both single-step embodied reasoning and multi-step procedure anticipation on egocentric video.
-                </p>
-              </td>
-            </tr>
+<section>
+  <h2 class="section-title"><a href="{{ '/publications/' | relative_url }}">selected publications</a></h2>
+  <ol class="pubs">
+    {% for p in site.data.publications %}{% if p.selected %}
+      {% include pub.html p=p %}
+    {% endif %}{% endfor %}
+  </ol>
+</section>
 
-            <tr>
-              <td style="padding:16px;width:30%;vertical-align:middle">
-                <div class="one" style="width:100%;height:auto;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.12);">
-                  <a href="https://drive.google.com/file/d/1rEbYsaDujaxADmI2Ij89XAq6bTWDTuDW/view?usp=sharing"><img src='images/spread.png' style="width:100%;height:auto;display:block;" alt="SPREAD Figure 1: problem scenario"></a>
-                </div>
-              </td>
-              <td style="padding:8px;width:70%;vertical-align:middle">
-                <a href="https://drive.google.com/file/d/1rEbYsaDujaxADmI2Ij89XAq6bTWDTuDW/view?usp=sharing">
-                  <span class="papertitle">SPREAD: Scalable Pre-trained World Model for Adaptive Dynamics Model</span>
-                </a>
-                <br>
-                <strong>Jihun Moon</strong>, Seong-Woo Kim
-                <br>
-                <em>IEEE Robotics and Automation Letters (RA-L)</em>, 2026
-                <br>
-                [<a href="https://ieeexplore.ieee.org/document/11495089">Paper</a>] [<a href="https://drive.google.com/file/d/1i59TSvjpjZcTx1QpJlp-l92g6-GYVbYO/view?usp=sharing">Project Video</a>]
-                <br>
-                <p></p>
-                <p>
-                  We introduce SPREAD, the first framework that enables a pre-trained world model to learn environmental changes online, and continuously.
-                </p>
-              </td>
-            </tr>
-
-          </tbody></table>
-
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-            <td style="padding:16px;width:100%;vertical-align:middle">
-              <h2>Academic & Extracurricular Activities</h2>
-            </td>
-          </tr>
-        </tbody></table>
-
-        <table style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-
-          <tr>
-            <td style="padding:16px;width:20%;vertical-align:middle">
-              <div class="one" style="height:auto;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.15);">
-                <a href="https://www.snu-shape.com/"><img src='images/shape_logo.png' style="width:100%;height:auto;display:block;" alt="SHAPE logo"></a>
-              </div>
-            </td>
-            <td style="padding:8px;width:80%;vertical-align:middle">
-              <span class="papertitle">SHAPE (SNU Humanoid & Physical AI Club)</span>
-              <br>
-              <em>Founder & President</em>, 2025 - 2026.07
-              <br>
-              [<a href="https://www.snu-shape.com/">Website</a>]
-              <br>
-              <p></p>
-              <p>
-                Established Seoul National University's first student organization dedicated to humanoid robotics and physical AI as a founding president, leading the club's participation in the Humanoid Challenge held in June 2026.
-              </p>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="padding:16px;width:20%;vertical-align:middle">
-              <div class="one" style="height:auto;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.15);">
-                <a href="https://robotic-us.com/"><img src='images/roboticus_logo.png' style="width:100%;height:auto;display:block;" alt="Roboticus logo"></a>
-              </div>
-            </td>
-            <td style="padding:8px;width:80%;vertical-align:middle">
-              <span class="papertitle">Roboticus (KAIST &times; SNU Robotics Community)</span>
-              <br>
-              <em>Founding Organizing Staff</em>, 2026
-              <br>
-              [<a href="https://robotic-us.com/">Website</a>] [<a href="https://news.kaist.ac.kr/news/html/news/?mode=V&mng_no=65331">Press</a>]
-              <br>
-              <p></p>
-              <p>
-                Co-founded Roboticus, a non-profit student organization jointly launched by robotics clubs of KAIST and Seoul National University (MR, SHAPE, SIGMA), and served on the organizing staff of the 1st Robot Hackathon (Aug 2026), a student-planned 100-hour physical AI hackathon at KAIST where ten student teams built working robots from scratch.
-              </p>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="padding:16px;width:20%;vertical-align:middle">
-              <div class="one" style="height:auto;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.15);">
-                <img src='images/k-robotics.jpg' style="width:100%;height:auto;display:block;" alt="K-Robotics Startup Cup poster">
-              </div>
-            </td>
-            <td style="padding:8px;width:80%;vertical-align:middle">
-              <span class="papertitle">K-Robotics Startup Cup</span>
-              <br>
-              <em>Team Member</em>, 2026
-              <br>
-              <p></p>
-              <p>
-                Participated in the K-Robotics Startup Cup, a robotics startup competition hosted by KAIST, developing and pitching robotics-based business ideas.
-              </p>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="padding:16px;width:20%;vertical-align:middle">
-              <div class="one">
-                <img src='images/maze.jpg' width="160">
-              </div>
-            </td>
-            <td style="padding:8px;width:80%;vertical-align:middle">
-              <span class="papertitle">Maze Solving Manipulation</span>
-              <br>
-              <em>Course Project</em>, 2025
-              <br>
-              [<a href="https://drive.google.com/file/d/1jUKNPC1RMxpjsFPedJErX63muvvJnP4F/view?usp=sharing">Project Video</a>]
-              <br>
-              <p></p>
-              <p>
-                Implemented an A*-based path planner with a feedback trajectory tracking controller, achieving the top performance among all teams.
-              </p>
-            </td>
-          </tr>
-
-
-        </tbody></table>
-          
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-              <td style="padding:0px">
-                <br>
-                <p style="text-align:right;font-size:small;">
-                  Website template from <a href="https://github.com/jonbarron/jonbarron_website">Jon Barron</a>.
-                </p>
-              </td>
-            </tr>
-          </tbody></table>
-        </td>
-      </tr>
-    </table>
-  </body>
-</html>
+<section>
+  <h2 class="section-title">activities</h2>
+  <table class="list">
+    {% for a in site.data.activities %}
+    <tr>
+      <th>{{ a.date }}</th>
+      <td>{{ a.text }}{% for l in a.links %} <a class="inline-link" href="{{ l.url }}">[{{ l.label }}]</a>{% endfor %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>

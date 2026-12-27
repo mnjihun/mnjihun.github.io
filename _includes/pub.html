@@ -1,0 +1,22 @@
+{% assign p = include.p %}
+<li class="pub">
+  <div class="pub-badge"><span>{{ p.venue_abbr }}</span></div>
+  <div class="pub-thumb">
+    {% if p.image %}<img src="{{ p.image | relative_url }}" alt="{{ p.venue_abbr }} figure" loading="lazy">{% endif %}
+  </div>
+  <div class="pub-body">
+    <div class="pub-title">{{ p.title }}</div>
+    <div class="pub-authors">{{ p.authors | replace: "Jihun Moon", "<em class='me'>Jihun Moon</em>" }}</div>
+    <div class="pub-venue"><em>{{ p.venue }}</em>, {{ p.year }}{% if p.note %} <span class="pub-note">({{ p.note }})</span>{% endif %}</div>
+    <div class="pub-links">
+      {% if p.abstract %}<button class="btn" data-toggle="abs">Abs</button>{% endif %}
+      {% if p.tldr %}<button class="btn" data-toggle="abs">TL;DR</button>{% endif %}
+      {% for l in p.links %}
+        <a class="btn" href="{% if l.url contains '://' %}{{ l.url }}{% else %}{{ l.url | relative_url }}{% endif %}" target="_blank" rel="noopener">{{ l.label }}</a>
+      {% endfor %}
+    </div>
+    {% if p.abstract or p.tldr %}
+    <div class="pub-abstract" hidden><p>{{ p.abstract | default: p.tldr }}</p></div>
+    {% endif %}
+  </div>
+</li>

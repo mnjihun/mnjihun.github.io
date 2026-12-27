@@ -1,0 +1,26 @@
+title: Jihun Moon
+first_name: Jihun
+last_name: Moon
+description: Master's student at Seoul National University working at the intersection of computational linguistics and cognitive science.
+url: https://mnjihun.github.io
+baseurl: ""
+
+email: mnjihun@snu.ac.kr
+github: mnjihun
+cv: /data/cv_2608.pdf
+
+markdown: kramdown
+permalink: /blog/:year/:title/
+timezone: Asia/Seoul
+
+plugins:
+  - jekyll-feed
+
+feed:
+  path: /feed.xml
+
+exclude:
+  - README.md
+  - BLOG_PLAN.md
+  - Gemfile
+  - Gemfile.lock

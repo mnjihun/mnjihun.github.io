@@ -1,0 +1,45 @@
+# Newest first. `selected: true` puts the paper on the about page.
+# Optional fields: abstract, tldr, links (label/url pairs), note.
+
+- title: "The Limits of Your World Model Mean the Limits of Your Language Model: Embodied Reasoning through a Predictive Action Boundary"
+  authors: "Jihun Moon*, Yumin Park*, Hogun Park*, and Youngjae Yu"
+  note: "* equal contribution"
+  venue_abbr: Preprint
+  venue: Under review
+  year: 2026
+  image: /images/ego.png
+  selected: true
+  links:
+    - label: PDF
+      url: /data/EGO_preprint.pdf
+  abstract: >-
+    Large language models exhibit strong semantic and logical reasoning, yet they remain limited in
+    judging which actions are likely under the current visual situation and action history. World
+    models, by contrast, predict future actions from observed experience, but how to connect these
+    predictions to high-level action judgments consistent with long-horizon task context remains
+    underexplored. We introduce EGO (Embodiment Grounded Ontology), a world-model-based framework in
+    which a VLM selects a task-appropriate action within a boundary predicted from the current
+    observation and action history by a separately trained V-JEPA2-based action anticipation model.
+    Rather than generating actions directly from a broad linguistic action space, the VLM aligns
+    high-level reasoning with action possibilities supported by visual experience. On real-world
+    egocentric interactive video, diagnostics and interventions show that EGO increases reliance on
+    action history and strengthens belief-conditioned action selection beyond action supervision
+    alone. The resulting model also improves multi-step video procedure anticipation. By explicitly
+    aligning visual prediction and symbolic reasoning rather than fusing them end to end, EGO offers
+    a new approach to embodied reasoning.
+
+- title: "SPREAD: Scalable Pre-trained World Model for Adaptive Dynamics Model"
+  authors: "Jihun Moon and Seong-Woo Kim"
+  venue_abbr: RA-L
+  venue: IEEE Robotics and Automation Letters
+  year: 2026
+  image: /images/spread.png
+  selected: true
+  links:
+    - label: PDF
+      url: https://ieeexplore.ieee.org/document/11495089
+    - label: Video
+      url: https://drive.google.com/file/d/1i59TSvjpjZcTx1QpJlp-l92g6-GYVbYO/view?usp=sharing
+  tldr: >-
+    We introduce SPREAD, the first framework that enables a pre-trained world model to learn
+    environmental changes online, and continuously.

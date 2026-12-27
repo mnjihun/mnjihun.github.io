@@ -1,0 +1,24 @@
+# Newest first. One line each.
+
+- date: Aug 2026
+  text: "Organizing staff, 1st Robot Hackathon by <strong>Roboticus</strong>, a KAIST × SNU robotics community I co-founded — a 100-hour physical AI hackathon at KAIST."
+  links:
+    - label: website
+      url: https://robotic-us.com/
+    - label: press
+      url: https://news.kaist.ac.kr/news/html/news/?mode=V&mng_no=65331
+
+- date: 2026
+  text: "Team member, <strong>K-Robotics Startup Cup</strong> (KAIST), a robotics startup competition."
+
+- date: 2025 – Jul 2026
+  text: "Founder &amp; President, <strong>SHAPE</strong>, SNU's first humanoid &amp; physical AI club; led its entry to the Humanoid Challenge (Jun 2026)."
+  links:
+    - label: website
+      url: https://www.snu-shape.com/
+
+- date: 2025
+  text: "Maze-solving manipulation course project: A*-based planner with feedback trajectory tracking, top performance among all teams."
+  links:
+    - label: video
+      url: https://drive.google.com/file/d/1jUKNPC1RMxpjsFPedJErX63muvvJnP4F/view?usp=sharing

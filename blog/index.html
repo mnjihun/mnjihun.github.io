@@ -1,0 +1,21 @@
+---
+layout: default
+title: blog
+---
+<header class="page-header">
+  <h1 class="page-title">blog</h1>
+</header>
+
+{% if site.posts.size > 0 %}
+<ul class="post-list">
+  {% for post in site.posts %}
+  <li>
+    <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    {% if post.description %}<p class="post-excerpt">{{ post.description }}</p>{% endif %}
+    <p class="post-meta">{{ post.date | date: "%B %d, %Y" }}{% if post.tags %} &nbsp;·&nbsp; {{ post.tags | join: ", " }}{% endif %}</p>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty">No posts yet — coming soon.</p>
+{% endif %}
